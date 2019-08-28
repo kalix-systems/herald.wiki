@@ -17,7 +17,7 @@ for example SideBar has ConfigBar, ContactView, and SearchBar elements. the hier
 │   └── ChatView.qml
 ```
 
-2. If possible, Only reference ID's from elements below your file in the file hierarchy.
+2. Keep qml as declarative as possible. JS written by us should be kept to an absolute minimum. 
 
 
     Try to move complex sub-elements into their own file, and make them work as independently as possible from their parent.
