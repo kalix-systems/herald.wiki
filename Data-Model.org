@@ -1,13 +1,16 @@
-* Logical Model
+| Conversation                     | Message                      | Device                                | User                  |
+| messages: List<Message>          | sender: Device               | userid: String                        | userid: String        |
+| clanks: Map<Device, DoubleClank> | conversation: ConversationID | deviceid: u32                         | devices: List<Device> |
+| id: ConversationID               | id: MessageId                | signing_key: PublicKey                |                       |
+| my_clank: TripleClank            | text: String                 | active_since: Activation              |                       |
+|                                  | OP: Option<MessageId>        | deprecated_since: Option<Deprecation> |                       |
+|                                  | attachment: Blob             |                                       |                       |
+|                                  | sent: UTC                    |                                       |                       |
+|                                  | doom: UTC                    |                                       |                       |
 
-This is more of a graph model than a relational model, but it's the one I knew how to figure out sensibly.
 
-| Conversation | Message | Device | User | Activation | Deprecation |
-| messages: List<Message> | sender: Device | userid: String | userid: String | timestamp: utc | timestamp: utc
-| clanks: Map<Device, DoubleClank> | conversation: ConversationID | deviceid: u32 | devices: List<Device> | signed_with: DeviceId | signed_with: DeviceId |
-| id: ConversationID | id: MessageId | signing_key: PublicKey | | signature: Blob | signature: Blob |
-| my_clank: TripleClank | text: String | active_since: Activation | | new_key: PubKey | |
-| | OP: Option<MessageId> | deprecated_since: Option<Deprecation> | | | |
-| | attachment: Blob | | | | |
-| | sent: UTC | | | | |
-| | doom: UTC | | | | |
+| TripleClank      | DoubleClank      | Activation            | Deprecation           |
+| ratchet: KdfKey  | ratchet: KdfKey  | timestamp: utc        | timestamp: utc        |
+| pubkey: KxPubKey | pubkey: KxPubKey | signed_with: DeviceId | signed_with: DeviceId |
+| seckey: KxSecKey |                  | signature: Blob       | signature: Blob       |
+|                  |                  | new_key: PubKey       |                       |
