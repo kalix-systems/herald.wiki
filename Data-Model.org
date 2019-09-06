@@ -1,0 +1,13 @@
+* Logical Model
+
+This is more of a graph model than a relational model, but it's the one I knew how to figure out sensibly.
+
+| Conversation | Message | Device | User | Activation | Deprecation |
+| messages: List<Message> | sender: Device | userid: String | userid: String | timestamp: utc | timestamp: utc
+| clanks: Map<Device, DoubleClank> | conversation: ConversationID | deviceid: u32 | devices: List<Device> | signed_with: DeviceId | signed_with: DeviceId |
+| id: ConversationID | id: MessageId | signing_key: PublicKey | | signature: Blob | signature: Blob |
+| my_clank: TripleClank | text: String | active_since: Activation | | new_key: PubKey | |
+| | OP: Option<MessageId> | deprecated_since: Option<Deprecation> | | | |
+| | attachment: Blob | | | | |
+| | sent: UTC | | | | |
+| | doom: UTC | | | | |
