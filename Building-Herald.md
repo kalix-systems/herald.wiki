@@ -22,9 +22,9 @@ Android Simulator // documentation missing
 | MacOs Desktop        |   ✅   |    ❓         | T1      |
 | MinGW64 Windows      |   ✅*  |    ❓         | T3      |
 | Android Linux x86 (Simulator)   |   ✅   |    ❓         | T2      |
-| Android Linux Arm V7 |   ❌   |    ❓         | T1      |
+| Android Linux Arm V7 |   ❓   |    ❓         | T1      |
 | iOS 12.41 x86  (simulator)      |   ✅   |    ❓         | T2      |
-| iOS Arm V6 ... V8-a  |   ❌   |    ❓         | T2      |
+| iOS Arm V6 ... V8-a  |   ❓   |    ❓         | T2      |
 
 _*currently MingW builds require several dll's to be copied into the executables directory at runtime_
 
