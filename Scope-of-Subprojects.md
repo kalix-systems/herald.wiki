@@ -1,0 +1,3 @@
+- `common` should only include functionality common to the server and client
+- `heraldcore` should include all client logic that is agnostic to the front-end
+- `libherald` should, as much as possible, just act as glue between `heraldcore` and QML.
