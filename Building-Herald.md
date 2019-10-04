@@ -9,7 +9,7 @@ The Herald app builds on pretty much every commercially relevant platform, but c
 
 [MinGW64](###Mingw64)
 
-iOs Simulator // documentation missing
+[iOS Simulator](###iOS-simulator) 
 
 Android Simulator // documentation missing
 
@@ -80,6 +80,35 @@ Currently The solution for building the Herald App is very rough on MinGW due to
 3. Run as normal from QtCreator
 
 ---
+### iOS simulator
+Dependencies:
+* cargo, with nightly-2019-08-23, with target triple aarch64-apple-ios
+* QtCreator, with QtQuick 5.13, and kit iOS simulator
+* libsqlite3 installed and in your path
+* (cargo-lipo)[https://github.com/TimNN/cargo-lipo]
+
+if you do not already have cargo lipo, you can install it with
+
+```bash
+cargo install cargo-lipo
+
+```
+### steps
+
+1. use cargo lipo to build the fat static-lib, to do this run
+
+```bash
+cargo lipo
+```
+from within the libherald directory.
+
+2. open path/to/herald/client/heraldqtMobile/heraldqtMobile.pro in qt creator
+3. Select the iOS simulator kit, and run.
+
+
+
+
+
 
 
 
