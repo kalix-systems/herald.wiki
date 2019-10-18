@@ -11,8 +11,7 @@ The Herald app builds on pretty much every commercially relevant platform, but c
 
 [iOS Simulator](###iOS-simulator) 
 
-Android Simulator // documentation missing
-
+[Android](###Android)
 
 ## Platform Availability
 ---
@@ -22,11 +21,12 @@ Android Simulator // documentation missing
 | MacOS Desktop                 | ✅        | ❓             | T1        |
 | MinGW64 Windows               | ✅*       | ❓             | T3        |
 | Android Linux x86 (Simulator) | ✅        | ❓             | T2        |
-| Android Linux Arm V7          | ❓        | ❓             | T1        |
+| Android Linux Arm V7          | ✅        | ❓             | T1        |
 | iOS 12.41 x86  (simulator)    | ✅        | ❓             | T2        |
-| iOS Arm V6 ... V8-a           | ❓        | ❓             | T2        |
+| iOS Arm64 (6s and later)**    | ✅        | ❓             | T2        |
 
 _*currently MinGW builds require several dll's to be copied into the executables directory at runtime_
+_**due to qt's technical limitations with LTS, we will not support `vintage` apple devices, no matter how much we want to_
 
 ---
 ## Build Instructions
@@ -105,6 +105,34 @@ from within the libherald directory.
 2. open path/to/herald/client/heraldqtMobile/heraldqtMobile.pro in qt creator
 3. Select the iOS simulator kit, and run.
 
+### Android
+---
+Dependencies:
+- the android SDK and NDK, which can be downloaded from android studio.
+- the android toolchain for your target triple, x86_64-linux-android for simulator, or armv7_linux-androideabi for deployement, these can be installed through the standalone toolchain installation script included with the android NDK.
+- the rustc toolchains for your target triple. which can be install with
+```bash
+~ rustup toolchain add x86_64-linux-android, armv7-a_linux-androideabi
+```
+environment:
+Android SDK in your PATH variable
+Android NDK and standalone toolchains in your path variable
+ANDROID_NDK_PLATFORM set to android-28
+ANDROID_API_VERSION set to 28
+JDK in your path, and visible by QT Creator
+
+1. make sure Qt Creator recognizes your android deployment kits, upon opening /herald/client/mobile/heraldqtMobile.pro
+you should be able to select the appropriate kit for your deployment story.
+2. Compile libherald for your target triple , likely with
+```bash
+cargo build --target=armv7_linux-androideabi
+```
+this step will likely require the most trouble shooting. LibSodium and Rusqlite often choose the wrong toolchains for compiling the underlying C code if your ANDROID_API_VERSION and ANDROID_NDK_PLATFORM are not set correctly. Rusqlite may require you to alias the executables <target_triple<api_number>-clang and <target_triple<api_number>-clang++ as 
+<target_triple>-clang and clang++, without the respective api number. We recognize this is not great, and are putting together some environment helpers to make this build more portable.
+3. run from qt creator.
+
+as of 10/18/19 herald mobile does not deploy on the simulator set up by qt creator by default, but deploys on other simulators and actual android devices.
+ 
 
 
 
