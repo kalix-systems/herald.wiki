@@ -127,9 +127,11 @@ you should be able to select the appropriate kit for your deployment story.
 ```bash
 cargo build --target=armv7_linux-androideabi
 ```
-this step will likely require the most trouble shooting. LibSodium and Rusqlite often choose the wrong toolchains for compiling the underlying C code if your ANDROID_API_VERSION and ANDROID_NDK_PLATFORM are not set correctly. Rusqlite may require you to alias the executables <target_triple<api_number>-clang and <target_triple<api_number>-clang++ as 
-<target_triple>-clang and clang++, without the respective api number. We recognize this is not great, and are putting together some environment helpers to make this build more portable.
 3. run from qt creator.
+
+trouble shooting step 2: 
+LibSodium and Rusqlite often choose the wrong toolchains for compiling the underlying C code if your ANDROID_API_VERSION and ANDROID_NDK_PLATFORM are not set correctly. Rusqlite may require you to alias the executables <target_triple<api_number>-clang and <target_triple<api_number>-clang++ as 
+<target_triple>-clang and clang++, without the respective api number. We recognize this is not great, and are putting together some environment helpers to make this build more portable.
 
 as of 10/18/19 herald mobile does not deploy on the simulator set up by qt creator by default, but deploys on other simulators and actual android devices.
  
