@@ -112,7 +112,7 @@ Dependencies:
 - the android toolchain for your target triple, x86_64-linux-android for simulator, or armv7_linux-androideabi for deployement, these can be installed through the standalone toolchain installation script included with the android NDK.
 - the rustc toolchains for your target triple. which can be install with
 ```bash
-~ rustup toolchain add x86_64-linux-android, armv7-a_linux-androideabi
+rustup toolchain add x86_64-linux-android, armv7-a_linux-androideabi
 ```
 environment:
 - Android SDK in your PATH variable
