@@ -115,11 +115,11 @@ Dependencies:
 ~ rustup toolchain add x86_64-linux-android, armv7-a_linux-androideabi
 ```
 environment:
-Android SDK in your PATH variable
-Android NDK and standalone toolchains in your path variable
-ANDROID_NDK_PLATFORM set to android-28
-ANDROID_API_VERSION set to 28
-JDK in your path, and visible by QT Creator
+- Android SDK in your PATH variable
+- Android NDK and standalone toolchains in your path variable
+- ANDROID_NDK_PLATFORM set to android-28
+- ANDROID_API_VERSION set to 28
+- JDK in your path, and visible by QT Creator
 
 1. make sure Qt Creator recognizes your android deployment kits, upon opening /herald/client/mobile/heraldqtMobile.pro
 you should be able to select the appropriate kit for your deployment story.
