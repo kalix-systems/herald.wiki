@@ -26,6 +26,7 @@ The Herald app builds on pretty much every commercially relevant platform, but c
 | iOS Arm64 (6s and later)**    | ✅        | ❓             | T2        |
 
 _*currently MinGW builds require several dll's to be copied into the executables directory at runtime_
+
 _**due to qt's technical limitations with LTS, we will not support `vintage` apple devices, no matter how much we want to_
 
 ---
