@@ -3,7 +3,7 @@
 
 The Herald app builds on pretty much every commercially relevant platform, but currently requires additional configuration for some platforms. This will be addressed as necessary in future versions of the project.
 
-## Build Instructions Index
+## Build Instruction Index
 ---
 [Linux and MacOS](###Linux-and-MacOS)
 
@@ -12,6 +12,10 @@ The Herald app builds on pretty much every commercially relevant platform, but c
 [iOS Simulator](###iOS-simulator) 
 
 [Android](###Android)
+
+## Deployment Instruction Index
+
+Meson deployment for desktop \\ TBD
 
 ## Platform Availability
 ---
