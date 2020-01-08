@@ -147,7 +147,7 @@ trouble shooting step 2:
 
 as of 10/18/19 herald mobile does not deploy on the simulator set up by qt creator by default, but deploys on other simulators and actual android devices.
 
-## Deployement
+## Deployment
 ---
 ### Compiling a Release Version of Libherald
 
