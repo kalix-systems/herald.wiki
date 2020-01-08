@@ -12,9 +12,13 @@ Herald, in principle, builds on a wide range of platforms, but the deployment pr
 [Android](#Android)
 
 ## Deployment Instruction Index
+
 [Information About Deployment Targets](#Deployment)
+
 [Linux Deployment](#Linux-Deployment)
+
 [MacOs Deployment](#MacOs-Deployment)
+
 [Android Deployment](#Android-Deployment)
 
 
