@@ -5,13 +5,13 @@ Herald, in principle, builds on a wide range of platforms, but the deployment pr
 
 ## Build Instruction Index
 ---
-[Linux and MacOS](###Linux-and-MacOS)
+[Linux and MacOS](#Linux-and-MacOS)
 
-[MinGW64](###Mingw64)
+[MinGW64](#Mingw64)
 
-[iOS Simulator](###iOS-simulator) 
+[iOS Simulator](#iOS-simulator) 
 
-[Android](###Android)
+[Android](#Android)
 
 ## Deployment Instruction Index
 
