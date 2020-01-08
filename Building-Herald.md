@@ -23,15 +23,14 @@ Meson deployment for desktop \\ TBD
 | ------------------------------| --------- | -------------- | --------- |
 | Linux Desktop                 | ✅        | ❓             | T1        |
 | MacOS Desktop                 | ✅        | ❓             | T1        |
-| MinGW64 Windows               | ✅*       | ❓             | T3        |
+| MinGW64 Windows               | ✅        | ❓             | T3        |
 | Android Linux x86 (Simulator) | ✅        | ❓             | T2        |
 | Android Linux Arm V7          | ✅        | ❓             | T1        |
 | iOS 12.41 x86  (simulator)    | ✅        | ❓             | T2        |
-| iOS Arm64 (6s and later)**    | ✅        | ❓             | T2        |
+| iOS Arm64 (6s and later)*     | ✅        | ❓             | T2        |
 
-_*currently MinGW builds require several dll's to be copied into the executables directory_
 
-_** herald uses fairly recent Qt APIs, so we cannot support "vintage" apple devices, no matter how much we want to_
+_* herald uses the most recent Qt APIs, so we cannot support "vintage" apple devices, no matter how much we want to_
 
 ---
 ## Build Instructions
@@ -49,6 +48,14 @@ cd libherald
 cargo build
 ```
 Open Qt creator, select the project file under herald/heraldqt/heraldqt.pro, then select the kits you wish to compile for. You should be able to modify QML and run the program as you would any other Qt application.
+
+alternatively you may build from the command line, assuming qmake is in your path, with the following invocation.
+
+```bash
+cd client && mkdir build && cd build
+qmake ../desktop/herald.pro
+make
+```
 
 ##### Troubleshooting
 
@@ -70,12 +77,13 @@ cargo build
 ```
 Open QtCreator, select the project file under herald/heraldqt/heraldqt.pro, select the kit MinGW64, if it is not available, use the Qt maintenance tool to install it. 
 
-Currently the solution for building the `herald` is very rough on MinGW. Follow these steps exactly:
+alternatively you may build from the command line, assuming qmake is in your path, with the following invocation.
 
-1. Build (do not run) the HeraldQt Executable. 
-2. Copy the following files from {Qt_INSTALL_DIRECTORY}/Qt/5.13.0/MinGW_73_64/bin into the build directory under your desired build, wherein heraldqt.exe should be. which should be named something like /build-heraldQt... and should be in the herald root directory.
-    *  QtCored.dll , QtGuid.dll, QtQMLd.dll, QtNetworkd.dll, and finally libherald.dll
-3. Run as normal from QtCreator
+```bash
+cd client && mkdir build && cd build
+qmake ../desktop/herald.pro
+make
+```
 
 ---
 ### iOS simulator
@@ -101,6 +109,8 @@ from within the libherald directory.
 
 2. open path/to/herald/client/heraldqtMobile/heraldqtMobile.pro in qt creator
 3. Select the iOS simulator kit, and run.
+
+alternatively you may run qmake on client/mobile/heraldqtMobile.pro and open the resulting .xcodeproject file in xcode where you may run it in your simulator of choice.
 
 ### Android
 ---
