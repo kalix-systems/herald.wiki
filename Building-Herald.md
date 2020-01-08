@@ -1,5 +1,3 @@
-# Building Herald
----
 
 Herald, in principle, builds on a wide range of platforms, but the deployment process has yet to be automated. If you have experience with build systems, please submit a pull request!
 
@@ -14,20 +12,23 @@ Herald, in principle, builds on a wide range of platforms, but the deployment pr
 [Android](#Android)
 
 ## Deployment Instruction Index
+[Information About Deployment Targets](#Deployment)
+[Linux Deployment](#Linux-Deployment)
+[MacOs Deployment](#MacOs-Deployment)
+[Android Deployment](#Android-Deployment)
 
-Meson deployment for desktop \\ TBD
 
 ## Platform Availability
 ---
 | Platform                      | Builds    | Packaging      | Priority  |
 | ------------------------------| --------- | -------------- | --------- |
-| Linux Desktop                 | ✅        | ❓             | T1        |
-| MacOS Desktop                 | ✅        | ❓             | T1        |
+| Linux Desktop                 | ✅        | ✅             | T1        |
+| MacOS Desktop                 | ✅        | ✅             | T1        |
 | MinGW64 Windows               | ✅        | ❓             | T3        |
-| Android Linux x86 (Simulator) | ✅        | ❓             | T2        |
-| Android Linux Arm V7          | ✅        | ❓             | T1        |
-| iOS 12.41 x86  (simulator)    | ✅        | ❓             | T2        |
-| iOS Arm64 (6s and later)*     | ✅        | ❓             | T2        |
+| Android Linux x86 (Simulator) | ✅        | N/A             | T2        |
+| Android Linux Arm V7          | ✅        | ✅             | T1        |
+| iOS 12.41 x86  (simulator)    | ✅        | N/A             | T2        |
+| iOS Arm64 (6s and later)*     | ✅        | ✅             | T2        |
 
 
 _* herald uses the most recent Qt APIs, so we cannot support "vintage" apple devices, no matter how much we want to_
@@ -141,3 +142,30 @@ trouble shooting step 2:
 <target_triple>-clang and clang++, without the respective api number. We recognize this is not great, and are putting together some environment helpers to make this build more portable.
 
 as of 10/18/19 herald mobile does not deploy on the simulator set up by qt creator by default, but deploys on other simulators and actual android devices.
+
+## Deployement
+---
+### Compiling a Release Version of Libherald
+
+Libherald requires several flags to be deployed to a production device, a sample invocation for desktop is
+
+```bash
+cargo build --release --deploy --target=<target-platform-triple>
+```
+and similarly for IOS
+
+```bash
+cargo lipo --release --deploy
+```
+qmake will automatically link with these libraries if configured for a release build.
+
+## Linux Deployment
+
+## MacOs Deployment
+
+## Windows Deployment
+
+## Android Deployment
+
+## IOS Deployment
+
