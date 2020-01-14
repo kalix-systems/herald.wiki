@@ -165,7 +165,23 @@ qmake will automatically link with these libraries if configured for a release b
 
 ## Linux Deployment
 
+if your environment is configured to build herald, as with the build instructions above, you may run
+
+```bash
+cargo make build_appimage
+```
+from the root of the project to build an appimage. it will be placed in a `.appimage` directory in the root of the project.
+
 ## MacOs Deployment
+
+if your environment is configured to build herald, as with the build instructions above, you may run
+
+```bash
+cargo make build_appbundle
+```
+from the root of the project to build an app bundle. it will be placed in a `build` directory in the root of the project.
+
+from the root
 
 ## Windows Deployment
 
