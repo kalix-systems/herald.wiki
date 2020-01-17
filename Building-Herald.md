@@ -28,7 +28,7 @@ Herald, in principle, builds on a wide range of platforms, but the deployment pr
 | ------------------------------| --------- | -------------- | --------- |
 | Linux Desktop                 | ✅        | ✅             | T1        |
 | MacOS Desktop                 | ✅        | ✅             | T1        |
-| MinGW64 Windows               | ✅        | ❓             | T3        |
+| MinGW64 Windows               | ✅        | ✅             | T3        |
 | Android Linux x86 (Simulator) | ✅        | N/A             | T2        |
 | Android Linux Arm V7          | ✅        | ✅             | T1        |
 | iOS 12.41 x86  (simulator)    | ✅        | N/A             | T2        |
@@ -185,11 +185,11 @@ from the root
 
 ## Windows Deployment
 
-At this time there is no build script for windows, however it should be as simple as running windeployqt on the the generated executable inside the build directory with the qml directory set to herald/client/desktop
+At this time there is no build script for windows, however it should be as simple as running windeployqt on the the generated executable inside the build directory with the qml directory set to `herald/client/desktop`
 
 ## Android Deployment
 
-
+There is no build script for android at this time. As of Qt 5.14 qmake already produces deployment ready APKs. simply move the APK onto your target device.
 
 ## IOS Deployment
 
